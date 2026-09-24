@@ -197,6 +197,7 @@ const TOOLS = [
   { slug: "vozo", url: "https://www.vozo.ai/de/", stealth: true },
   { slug: "ki-schulgenie", url: "https://kischulgenie.com" },
   { slug: "prompt-dna", url: "https://prompt-dna.pages.dev/" },
+  { slug: "flytivy", url: "https://powercm-software.com/flytivyai/" },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
@@ -217,6 +218,8 @@ const COOKIE_BUTTONS = [
   'button:has-text("Ablehnen")',
   'button:has-text("Reject all")',
   'button:has-text("Decline")',
+  'button:has-text("Only necessary")',
+  'button:has-text("Nur notwendige")',
   '#CybotCookiebotDialogBodyButtonDecline',
   'button:has-text("Accept all cookies")',
   'button:has-text("Accept All")',
