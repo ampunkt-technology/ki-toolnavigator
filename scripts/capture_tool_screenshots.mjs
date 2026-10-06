@@ -198,6 +198,7 @@ const TOOLS = [
   { slug: "ki-schulgenie", url: "https://kischulgenie.com" },
   { slug: "prompt-dna", url: "https://prompt-dna.pages.dev/" },
   { slug: "flytivy", url: "https://powercm-software.com/flytivyai/" },
+  { slug: "hellomatik", url: "https://hellomatik.com", viewport: { width: 1600, height: 1000 } },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
@@ -244,7 +245,11 @@ async function captureOne(browsers, tool) {
   }
   const browser = tool.stealth ? browsers.chrome : browsers.chromium;
   const ctx = await browser.newContext({
-    viewport: VIEWPORT,
+    // Some landing pages lay out wider than 1280 and get cut off; those carry
+    // their own viewport. Keep the 16:10 ratio so thumbnails stay consistent.
+    viewport: tool.viewport ?? VIEWPORT,
+    // Stops scroll-driven and looping hero animations from drifting mid-capture.
+    reducedMotion: 'reduce',
     locale: tool.stealth ? 'en-US' : 'de-DE',
     userAgent:
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36',

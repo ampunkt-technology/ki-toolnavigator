@@ -215,6 +215,7 @@ TOOL_CUES = {
     'ki-schulgenie': 'A hand-drawn worksheet sheet with ruled lines and a few blank answer boxes, a small chalkboard behind it and three tiny difficulty-level bars beside it, the middle bar tinted magenta - teaching material prepared at several levels.',
     'prompt-dna': 'A hand-drawn double-helix strand whose rungs are short text lines, with three small checkmarks beside covered rungs and one rung left as a dotted outline carrying a tiny magenta warning dot - text built only from verified evidence, gaps marked.',
     'flytivy': 'A small hand-drawn floating widget panel overlapping the corner of a larger document window, with three short action chips beside it and one tiny magenta dot marking an unlabelled origin tag - a compact helper sitting next to the work.',
+    'hellomatik': 'A hand-drawn technical blueprint sheet at the centre, three small department panels reading from it along thin lines, and a single approval stamp outline resting on the sheet with one tiny magenta dot - one written model of the company that every department decides from.',
     # <<<WEEKLY-DISCOVERY-INSERT>>> seed_pending_tools.py inserts new cue lines above this line
 }
 
