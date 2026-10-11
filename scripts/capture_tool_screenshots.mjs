@@ -199,6 +199,13 @@ const TOOLS = [
   { slug: "prompt-dna", url: "https://prompt-dna.pages.dev/" },
   { slug: "flytivy", url: "https://powercm-software.com/flytivyai/" },
   { slug: "hellomatik", url: "https://hellomatik.com", viewport: { width: 1600, height: 1000 } },
+  { slug: "lm-studio", url: "https://lmstudio.ai/" },
+  { slug: "cline", url: "https://cline.bot/" },
+  { slug: "opencode", url: "https://opencode.ai/" },
+  { slug: "jules", url: "https://jules.google/" },
+  { slug: "zed", url: "https://zed.dev/" },
+  { slug: "sigma", url: "https://www.sigmacomputing.com/" },
+  { slug: "tableau-next", url: "https://www.salesforce.com/analytics/tableau-next/", stealth: true },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
