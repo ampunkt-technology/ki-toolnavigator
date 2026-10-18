@@ -223,6 +223,7 @@ TOOL_CUES = {
     'zed': "A single bold lightning-bolt glyph inside a plain empty window outline, with a small detachable plug symbol hovering just outside the window's right edge, joined by one hairline; the plug is tinted magenta. Absolutely no letters, no text, no code lines, no scattered icons — just the bolt, the window and the plug, with very generous empty space.",
     'sigma': "A plain spreadsheet grid of a few large cells, its rightmost column drawn as a dotted outline holding two small sparkle marks, and one hairline pipe running from the grid's base down into a single cylinder shape; one sparkle is tinted magenta. No letters, no people, no extra icons, no charts — only grid, pipe and cylinder, with very generous empty space.",
     'tableau-next': 'A hand-drawn layered stack of three thin horizontal plates connected by a vertical hairline spine, with a small speech bubble attached to the top plate and a bell shape beside the middle one; the bell is tinted magenta.',
+    'yap': 'A hand-drawn microphone outline on the left joined by a short hairline to a plain text cursor blinking inside an empty input field on the right, with a small closed boundary bracket drawn around both; the cursor is tinted magenta. Generous white space.',
     # <<<WEEKLY-DISCOVERY-INSERT>>> seed_pending_tools.py inserts new cue lines above this line
 }
 

@@ -206,6 +206,7 @@ const TOOLS = [
   { slug: "zed", url: "https://zed.dev/" },
   { slug: "sigma", url: "https://www.sigmacomputing.com/" },
   { slug: "tableau-next", url: "https://www.salesforce.com/analytics/tableau-next/", stealth: true },
+  { slug: "yap", url: "https://yapapp.cc/" },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
