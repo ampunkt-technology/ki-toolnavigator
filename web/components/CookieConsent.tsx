@@ -96,7 +96,7 @@ export function CookieConsent() {
         zu verbessern. Analyse-Cookies werden nur mit Ihrer Einwilligung gesetzt. Mehr
         dazu in der{' '}
         <a
-          href="/impressum#datenschutz"
+          href="/datenschutz"
           style={{ color: 'var(--accent)', borderBottom: '1px dotted var(--accent)' }}
         >
           Datenschutzerklärung
