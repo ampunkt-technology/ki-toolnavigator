@@ -208,6 +208,7 @@ const TOOLS = [
   { slug: "tableau-next", url: "https://www.salesforce.com/analytics/tableau-next/", stealth: true },
   { slug: "yap", url: "https://yapapp.cc/" },
   { slug: "mein-jobpilot", url: "https://mein-jobpilot.de/" },
+  { slug: "go-top-seo", url: "https://www.gotopseo.com/de" },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
@@ -248,7 +249,8 @@ const COOKIE_BUTTONS = [
 
 async function captureOne(browsers, tool) {
   const out = resolve(OUT, `${tool.slug}.jpg`);
-  if (existsSync(out)) {
+  // --force re-captures over an existing file (e.g. after fixing a banner).
+  if (existsSync(out) && !process.argv.includes('--force')) {
     console.log(`  ·  ${tool.slug.padEnd(20)} already exists, skipping`);
     return { ok: true, skipped: true };
   }
@@ -285,11 +287,21 @@ async function captureOne(browsers, tool) {
     await page.waitForTimeout(3000);
     // Cookie banners and promo overlays appear on stealth and non-stealth sites
     // alike, so dismiss them for every capture (best effort, never fatal).
-    for (const sel of COOKIE_BUTTONS) {
-      try {
-        const btn = await page.$(sel);
-        if (btn) { await btn.click({ timeout: 2000 }); break; }
-      } catch {}
+    // Two passes: some consent banners mount a few seconds after load and
+    // would otherwise be missed by a single early pass.
+    for (let pass = 0; pass < 2; pass++) {
+      let clicked = false;
+      for (const sel of COOKIE_BUTTONS) {
+        // Responsive banners often render a hidden mobile copy of the same
+        // button first, so take the first *visible* match, not the first match.
+        try {
+          for (const btn of await page.$$(sel)) {
+            if (await btn.isVisible()) { await btn.click({ timeout: 2000 }); clicked = true; break; }
+          }
+        } catch {}
+        if (clicked) break;
+      }
+      if (pass === 0) await page.waitForTimeout(2500);
     }
     // Best-effort overlay close (e.g. "Freepik is now Magnific" promo box)
     try {
@@ -327,7 +339,10 @@ async function captureOne(browsers, tool) {
   const browsers = { chromium: chromiumBrowser, chrome: chromeBrowser ?? chromiumBrowser };
   console.log('Capturing screenshots into', OUT);
   let okCount = 0, skipCount = 0, failCount = 0;
+  // Optional slug filter: `node capture_tool_screenshots.mjs <slug> [--force]`.
+  const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   for (const tool of TOOLS) {
+    if (only.length && !only.includes(tool.slug)) continue;
     const r = await captureOne(browsers, tool);
     if (r.skipped) skipCount++;
     else if (r.ok) okCount++;

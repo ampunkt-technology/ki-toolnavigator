@@ -225,6 +225,7 @@ TOOL_CUES = {
     'tableau-next': 'A hand-drawn layered stack of three thin horizontal plates connected by a vertical hairline spine, with a small speech bubble attached to the top plate and a bell shape beside the middle one; the bell is tinted magenta.',
     'yap': 'A hand-drawn microphone outline on the left joined by a short hairline to a plain text cursor blinking inside an empty input field on the right, with a small closed boundary bracket drawn around both; the cursor is tinted magenta. Generous white space.',
     'mein-jobpilot': 'A hand-drawn CV sheet standing upright on the left, a single hairline fanning from it to three small stacked job cards on the right, the front card carrying a simple round dial with a filled arc; the dial arc is tinted magenta. No text, generous white space.',
+    'go-top-seo': 'A hand-drawn short vertical list of search-result lines on the left with a small upward arrow beside the third line, and on the right a single speech bubble containing three tiny dots; a hairline connects them, and the arrow is tinted magenta. No text, generous white space.',
     # <<<WEEKLY-DISCOVERY-INSERT>>> seed_pending_tools.py inserts new cue lines above this line
 }
 
