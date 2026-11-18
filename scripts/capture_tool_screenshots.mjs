@@ -209,6 +209,7 @@ const TOOLS = [
   { slug: "yap", url: "https://yapapp.cc/" },
   { slug: "mein-jobpilot", url: "https://mein-jobpilot.de/" },
   { slug: "go-top-seo", url: "https://www.gotopseo.com/de" },
+  { slug: "kreatory", url: "https://www.kreatory.com/" },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
