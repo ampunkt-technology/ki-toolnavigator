@@ -83,6 +83,13 @@ export default function KiTransparenzPage() {
             Anbieter und werden nicht nachbearbeitet. Ebenso echt sind die{' '}
             <strong>Logos</strong> der Anbieter.
           </p>
+          <p>
+            Eine Ausnahme von der redaktionellen Prüfung bilden die <strong>Lesetipps</strong>{' '}
+            auf der Artikelseite: Diese Schlagzeilen werden automatisch aus dem RSS-Feed des
+            externen KI Fachblatts übernommen, das seine Beiträge nach eigener Angabe ebenfalls
+            mit KI-Unterstützung erstellt. Sie sind dort als ungeprüfte externe Inhalte
+            gekennzeichnet.
+          </p>
         </Section>
 
         <Section no="03" title="Wie die Einstufungen zustande kommen">

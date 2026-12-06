@@ -141,6 +141,13 @@ export default function DatenschutzPage() {
             unserem Server und dem CMS. Bilder und Screenshots werden von einem
             Speicherdienst in der EU ausgeliefert.
           </p>
+          <p>
+            Die Lesetipps auf der Artikelseite stammen aus dem öffentlichen RSS-Feed des{' '}
+            <em>KI Fachblatts</em> (kifachblatt.de). Auch dieser Feed wird ausschließlich
+            serverseitig abgerufen; erst wenn Sie einen der Links anklicken, verbindet sich Ihr
+            Browser mit dieser Website, für deren Datenverarbeitung dann deren Betreiber
+            verantwortlich ist.
+          </p>
         </Section>
 
         <Section no="07" title="Kontaktaufnahme">
