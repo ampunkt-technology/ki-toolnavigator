@@ -7,6 +7,7 @@ import { Badge, Breadcrumb, DataRow, SectionLabel, Thumb } from '@/components/ui
 import { ScrollSpyTOC } from '@/components/ScrollSpyTOC';
 import { CoverImage } from '@/components/CoverImage';
 import { JsonLd } from '@/components/JsonLd';
+import { atlasModelsFor, MODELL_ATLAS_URL } from '@/lib/modellAtlas';
 import { breadcrumbLd, pageMetadata, reviewLd, softwareApplicationLd, summarize } from '@/lib/seo';
 import type { Tool } from '@/lib/types';
 import { ToolActions } from './ToolActions';
@@ -61,6 +62,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
   const cat = categories.find((c) => c.slug === t.category);
   const tools = await getTools();
   const related = tools.filter((x) => x.category === t.category && x.slug !== t.slug).slice(0, 3);
+  const atlasModels = atlasModelsFor(t.slug);
 
   // The public elements endpoint inlines the full Post under `post_id`; if it ever
   // returns just an integer, fetch via getPost (server-side, auth).
@@ -178,6 +180,31 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               </div>
             </div>
           </div>
+
+          {atlasModels.length > 0 && (
+            <div style={{ marginTop: 20, border: '1px solid var(--line)', padding: 18 }}>
+              <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#8a8580', marginBottom: 8 }}>
+                Modelldaten · extern
+              </div>
+              <p style={{ fontSize: 13.5, lineHeight: 1.55, margin: '0 0 10px' }}>
+                Token-Preise, Kontextfenster, Lizenzen und Benchmark-Belege der Modelle hinter {t.name}{' '}
+                führt der{' '}
+                <a href={MODELL_ATLAS_URL} target="_blank" rel="noopener">
+                  Modell-Atlas des KI Fachblatts
+                </a>
+                :
+              </p>
+              <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, lineHeight: 1.7 }}>
+                {atlasModels.map((m) => (
+                  <li key={m.href}>
+                    <a href={m.href} target="_blank" rel="noopener" style={{ color: 'var(--accent)' }}>
+                      {m.name} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
 
           <div style={{ marginTop: 20, fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#8a8580', letterSpacing: '0.04em', textTransform: 'uppercase', lineHeight: 1.6 }}>
             Artikel zuletzt bearbeitet<br />
