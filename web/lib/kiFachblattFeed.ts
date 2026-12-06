@@ -44,13 +44,17 @@ export async function getKiFachblattHeadlines(limit = 5): Promise<FeedHeadline[]
       const title = tag(item, 'title');
       const href = tag(item, 'link');
       if (!title || !href || !href.startsWith(`${KI_FACHBLATT_URL}/`)) continue;
+      const category = tag(item, 'category');
+      // Skip the thrice-daily news digests (category „Überblick“, slugs
+      // news-ueberblick-<slot>-<date>) — only feature articles are shown.
+      if (category === 'Überblick' || href.startsWith(`${KI_FACHBLATT_URL}/news-ueberblick-`)) continue;
       const pub = tag(item, 'pubDate');
       const d = pub ? new Date(pub) : null;
       out.push({
         title,
         href,
         date: d && !Number.isNaN(d.getTime()) ? d.toISOString() : null,
-        category: tag(item, 'category'),
+        category,
       });
       if (out.length >= limit) break;
     }
