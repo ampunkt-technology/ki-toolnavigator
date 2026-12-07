@@ -85,7 +85,7 @@ export default function KiTransparenzPage() {
           </p>
           <p>
             Eine Ausnahme von der redaktionellen Prüfung bilden die <strong>Lesetipps</strong>{' '}
-            auf der Artikelseite: Diese Schlagzeilen werden automatisch aus dem RSS-Feed des
+            auf der Artikelseite: Diese Schlagzeilen werden automatisch über die öffentliche Schnittstelle des
             externen KI Fachblatts übernommen, das seine Beiträge nach eigener Angabe ebenfalls
             mit KI-Unterstützung erstellt. Sie sind dort als ungeprüfte externe Inhalte
             gekennzeichnet.

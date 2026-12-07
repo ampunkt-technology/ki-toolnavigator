@@ -138,7 +138,7 @@ export default async function ArticleIndexPage() {
                 KI Fachblatt
               </a>
               , einem deutschsprachigen Fachmagazin über Künstliche Intelligenz. Die Schlagzeilen werden
-              automatisch aus dessen RSS-Feed übernommen und nicht von unserer Redaktion geprüft.
+              automatisch über dessen öffentliche Schnittstelle übernommen und nicht von unserer Redaktion geprüft.
             </p>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
               {headlines.map((h) => (

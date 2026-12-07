@@ -142,8 +142,9 @@ export default function DatenschutzPage() {
             Speicherdienst in der EU ausgeliefert.
           </p>
           <p>
-            Die Lesetipps auf der Artikelseite stammen aus dem öffentlichen RSS-Feed des{' '}
-            <em>KI Fachblatts</em> (kifachblatt.de). Auch dieser Feed wird ausschließlich
+            Die Lesetipps auf der Artikelseite stammen aus der öffentlichen Schnittstelle
+            (JSON-Liste bzw. RSS-Feed) des <em>KI Fachblatts</em> (kifachblatt.de). Auch diese
+            Liste wird ausschließlich
             serverseitig abgerufen; erst wenn Sie einen der Links anklicken, verbindet sich Ihr
             Browser mit dieser Website, für deren Datenverarbeitung dann deren Betreiber
             verantwortlich ist.
