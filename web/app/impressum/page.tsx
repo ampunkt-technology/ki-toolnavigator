@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/ui';
-import { PUBLISHER } from '@/lib/seo';
+import { EDITORIAL, PUBLISHER } from '@/lib/seo';
 
 export const metadata = {
   title: 'Impressum & Offenlegung',
@@ -79,6 +79,14 @@ export default function ImpressumPage() {
           </Field>
           <Field label="E-Mail">
             <a href={`mailto:${PUBLISHER.email}`}>{PUBLISHER.email}</a>
+          </Field>
+          <Field label="Redaktion &amp; Kontakt">
+            {EDITORIAL.name}, {EDITORIAL.role} —{' '}
+            <a href={`mailto:${EDITORIAL.email}`}>{EDITORIAL.email}</a>
+            <br />
+            <span style={{ fontSize: 13, color: 'var(--muted, var(--ink))' }}>
+              Für Fragen zum Verzeichnis, Korrekturen und Tool-Vorschläge.
+            </span>
           </Field>
           <Field label="Web">
             <a href={PUBLISHER.url} target="_blank" rel="noreferrer">

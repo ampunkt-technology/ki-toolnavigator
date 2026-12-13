@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { Wordmark } from './Logo';
 import { CookieSettingsLink } from './CookieSettingsLink';
 import { getCategories } from '@/lib/cms';
-import { PUBLISHER } from '@/lib/seo';
+import { EDITORIAL, PUBLISHER } from '@/lib/seo';
 
 export async function Footer() {
   const categories = await getCategories();
@@ -44,7 +44,12 @@ export async function Footer() {
             <li><Link href="/datenschutz">Datenschutz</Link></li>
             <li><Link href="/ki-transparenz">KI-Transparenz</Link></li>
             <li><CookieSettingsLink /></li>
-            <li><a href="mailto:andreas@stoeckl.ai">Kontakt</a></li>
+            <li><a href={`mailto:${EDITORIAL.email}`}>Kontakt</a></li>
+            <li>
+              <a href={`mailto:${EDITORIAL.email}?subject=${encodeURIComponent('Tool-Vorschlag für den KI-Toolnavigator')}`}>
+                Tool vorschlagen
+              </a>
+            </li>
           </ul>
         </div>
       </div>

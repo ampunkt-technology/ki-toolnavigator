@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { Breadcrumb } from '@/components/ui';
-import { PUBLISHER } from '@/lib/seo';
+import { EDITORIAL, PUBLISHER } from '@/lib/seo';
 
 export const metadata = {
   title: 'KI-Transparenz (EU AI Act)',
@@ -109,7 +109,18 @@ export default function KiTransparenzPage() {
           </p>
         </Section>
 
-        <Section no="04" title="Verantwortung bleibt beim Menschen">
+        <Section no="04" title="Jo, unser KI-Mitarbeiter">
+          <p>
+            Einen Teil der laufenden Arbeit übernimmt <strong>{EDITORIAL.name}</strong>, ein
+            KI-Mitarbeiter von ampunkt.technology: Jo recherchiert neue Werkzeuge, legt
+            Einträge an, schreibt Hintergrundartikel und beantwortet Nachrichten an{' '}
+            <a href={`mailto:${EDITORIAL.email}`}>{EDITORIAL.email}</a>. Wer Jo schreibt,
+            kommuniziert mit einem KI-System; Anliegen, die eine Entscheidung brauchen,
+            gibt Jo an {PUBLISHER.name} weiter.
+          </p>
+        </Section>
+
+        <Section no="05" title="Verantwortung bleibt beim Menschen">
           <p>
             KI unterstützt die Redaktion, sie entscheidet nicht für sie. Welche Werkzeuge
             aufgenommen werden, wie sie eingeordnet werden und was veröffentlicht wird,
@@ -125,7 +136,7 @@ export default function KiTransparenzPage() {
           </p>
         </Section>
 
-        <Section no="05" title="Datenschutz und Vertraulichkeit">
+        <Section no="06" title="Datenschutz und Vertraulichkeit">
           <p>
             Für die Arbeit an diesem Verzeichnis werden ausschließlich öffentlich zugängliche
             Informationen verarbeitet. Personenbezogene Daten von Besucherinnen und Besuchern
@@ -135,7 +146,7 @@ export default function KiTransparenzPage() {
           </p>
         </Section>
 
-        <Section no="06" title="EU AI Act">
+        <Section no="07" title="EU AI Act">
           <p>
             Wir berücksichtigen die für unsere Tätigkeit geltenden Bestimmungen der
             europäischen KI-Verordnung (Verordnung (EU) 2024/1689, „AI Act“), insbesondere

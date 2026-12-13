@@ -16,6 +16,15 @@ export const DEFAULT_OG_IMAGE = '/og-default.png';
 
 /** Medieninhaber und Diensteanbieter — identisch mit dem Impressum der
  *  ampunkt.technology GmbH (https://ampunkt.technology/impressum). */
+/** Redaktion & Kontakt: Jo, KI-Mitarbeiter von ampunkt.technology (Agent im Repo `jo`).
+ *  Beantwortet Anfragen, nimmt Tool-Vorschläge an und pflegt das Verzeichnis.
+ *  Rechtlich verantwortlich bleibt PUBLISHER.name. */
+export const EDITORIAL = {
+  name: 'Jo',
+  role: 'KI-Mitarbeiter von ampunkt.technology',
+  email: 'jo@ampunkt.technology',
+};
+
 export const PUBLISHER = {
   /** Legal entity operating this site. */
   legalName: 'ampunkt.technology GmbH',
@@ -150,6 +159,13 @@ const publisherLd = () => ({
     name: PUBLISHER.legalName,
     url: PUBLISHER.url,
     email: PUBLISHER.email,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      name: `${EDITORIAL.name} (${EDITORIAL.role})`,
+      email: EDITORIAL.email,
+      availableLanguage: ['de', 'en'],
+    },
     address: {
       '@type': 'PostalAddress',
       streetAddress: PUBLISHER.street,
