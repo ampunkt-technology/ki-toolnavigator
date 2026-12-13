@@ -20,7 +20,7 @@ Tool record schema (per element of the JSON array):
   slug, name, vendor, category, tagline, price, api(bool), dsgvo, origin,
   rating(float), reviews(int), pros[], cons[], usecases[], launched, lastUpdated,
   website, domain, features(md), pricing(md), overview(md)
-  optional: stealth(bool), screenshot_url(str), cover_cue(str)
+  optional: stealth(bool), screenshot_url(str), cover_cue(str), logo_url(str)
 """
 import json
 import sys
@@ -59,10 +59,14 @@ def load_env():
             if '=' in l and not l.startswith('#')}
 
 
-def fetch_logo(domain: str, size: int = 128) -> bytes:
-    url = f'https://www.google.com/s2/favicons?domain={domain}&sz={size}'
-    r = requests.get(url, timeout=30)
+def fetch_logo(domain: str, size: int = 128, logo_url: str | None = None) -> bytes:
+    # The favicon service has no entry for some hosts and serves only 32px for
+    # others, so a record may name its own logo file (e.g. a vendor press kit).
+    url = logo_url or f'https://www.google.com/s2/favicons?domain={domain}&sz={size}'
+    r = requests.get(url, timeout=30, headers={'User-Agent': 'Mozilla/5.0'})
     r.raise_for_status()
+    if not r.content.startswith(b'\x89PNG'):
+        raise ValueError(f'not a PNG: {r.headers.get("content-type")} from {url}')
     return r.content
 
 
@@ -183,7 +187,7 @@ def main():
 
         # logo
         try:
-            png = fetch_logo(tool['domain'])
+            png = fetch_logo(tool['domain'], logo_url=tool.get('logo_url'))
             local = LOGOS_DIR / f'{slug}.png'
             local.write_bytes(png)
             with open(local, 'rb') as fh:

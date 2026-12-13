@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getArticles } from '@/lib/cms';
+import { getKiFachblattHeadlines, KI_FACHBLATT_URL } from '@/lib/kiFachblattFeed';
 import type { Article } from '@/lib/types';
 import { Breadcrumb, Chip, SectionLabel, Thumb } from '@/components/ui';
 import { CoverImage } from '@/components/CoverImage';
@@ -38,6 +39,7 @@ export default async function ArticleIndexPage() {
   const articles = (await getArticles()).slice().sort(byDateDesc);
   const [lead, ...rest] = articles;
   const categories = [...new Set(articles.map((a) => a.category).filter(Boolean))];
+  const headlines = await getKiFachblattHeadlines(5);
 
   return (
     <div>
@@ -122,6 +124,34 @@ export default async function ArticleIndexPage() {
                 </div>
               </Link>
             ))}
+          </div>
+        </>
+      )}
+
+      {headlines.length > 0 && (
+        <>
+          <SectionLabel num="03">Lesetipps · KI Fachblatt</SectionLabel>
+          <div style={{ border: '1px solid var(--line)', padding: '22px 24px', marginBottom: 72, maxWidth: 820 }}>
+            <p style={{ fontSize: 14, lineHeight: 1.6, margin: '0 0 14px', color: 'var(--ink)' }}>
+              Aktuelle Beiträge aus dem{' '}
+              <a href={KI_FACHBLATT_URL} target="_blank" rel="noopener" style={{ borderBottom: '1px solid currentColor' }}>
+                KI Fachblatt
+              </a>
+              , einem deutschsprachigen Fachmagazin über Künstliche Intelligenz. Die Schlagzeilen werden
+              automatisch über dessen öffentliche Schnittstelle übernommen und nicht von unserer Redaktion geprüft.
+            </p>
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+              {headlines.map((h) => (
+                <li key={h.href} style={{ borderTop: '1px solid var(--line)', padding: '12px 0' }}>
+                  <a href={h.href} target="_blank" rel="noopener" style={{ fontFamily: 'Fraunces, serif', fontSize: 17, lineHeight: 1.35 }}>
+                    {h.title} <span style={{ color: 'var(--accent)' }}>↗</span>
+                  </a>
+                  <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: '#8a8580', letterSpacing: '0.04em', textTransform: 'uppercase', marginTop: 4 }}>
+                    {[h.date && fmtDate(h.date), h.category].filter(Boolean).join(' · ')}
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </>
       )}

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   authors: [{ name: PUBLISHER.name, url: PUBLISHER.url }],
   creator: PUBLISHER.name,
-  publisher: PUBLISHER.brand,
+  publisher: PUBLISHER.legalName,
   category: 'technology',
   // No canonical here on purpose: a layout-level canonical is inherited by every
   // page that doesn't set its own, which would point them all at "/". Each route

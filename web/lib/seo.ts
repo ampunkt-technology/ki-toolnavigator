@@ -14,10 +14,33 @@ export const OG_LOCALE = 'de_DE';
 export const EDITORIAL_BYLINE = `${SITE_NAME} Redaktion`;
 export const DEFAULT_OG_IMAGE = '/og-default.png';
 
+/** Medieninhaber und Diensteanbieter — identisch mit dem Impressum der
+ *  ampunkt.technology GmbH (https://ampunkt.technology/impressum). */
+/** Redaktion & Kontakt: Jo, KI-Mitarbeiter von ampunkt.technology (Agent im Repo `jo`).
+ *  Beantwortet Anfragen, nimmt Tool-Vorschläge an und pflegt das Verzeichnis.
+ *  Rechtlich verantwortlich bleibt PUBLISHER.name. */
+export const EDITORIAL = {
+  name: 'Jo',
+  role: 'KI-Mitarbeiter von ampunkt.technology',
+  email: 'jo@ampunkt.technology',
+};
+
 export const PUBLISHER = {
+  /** Legal entity operating this site. */
+  legalName: 'ampunkt.technology GmbH',
+  /** Natural person responsible (Geschäftsführer, Blattlinie). */
   name: 'Dr. Andreas Stöckl',
   brand: 'ampunkt.technology',
   url: 'https://ampunkt.technology',
+  email: 'andreas@stoeckl.ai',
+  street: 'Softwarepark 32',
+  postalCode: '4232',
+  city: 'Hagenberg im Mühlkreis',
+  country: 'Österreich',
+  countryCode: 'AT',
+  /** Firmenbuch register entry. */
+  register: 'FN 691023 k, Landesgericht Linz',
+  registerNumber: 'FN 691023 k',
 };
 
 /** Absolute URL for a site-relative path; passes through URLs that are already absolute. */
@@ -130,6 +153,27 @@ const publisherLd = () => ({
   logo: { '@type': 'ImageObject', url: absolute('/icon.svg') },
   founder: { '@type': 'Person', name: PUBLISHER.name },
   sameAs: [PUBLISHER.url],
+  // The site is published by the GmbH; the legal details mirror the imprint.
+  publisher: {
+    '@type': 'Organization',
+    name: PUBLISHER.legalName,
+    url: PUBLISHER.url,
+    email: PUBLISHER.email,
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'editorial',
+      name: `${EDITORIAL.name} (${EDITORIAL.role})`,
+      email: EDITORIAL.email,
+      availableLanguage: ['de', 'en'],
+    },
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: PUBLISHER.street,
+      postalCode: PUBLISHER.postalCode,
+      addressLocality: PUBLISHER.city,
+      addressCountry: PUBLISHER.countryCode,
+    },
+  },
 });
 
 export function organizationLd() {

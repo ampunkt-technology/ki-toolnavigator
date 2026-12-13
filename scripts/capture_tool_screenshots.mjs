@@ -197,6 +197,19 @@ const TOOLS = [
   { slug: "vozo", url: "https://www.vozo.ai/de/", stealth: true },
   { slug: "ki-schulgenie", url: "https://kischulgenie.com" },
   { slug: "prompt-dna", url: "https://prompt-dna.pages.dev/" },
+  { slug: "flytivy", url: "https://powercm-software.com/flytivyai/" },
+  { slug: "hellomatik", url: "https://hellomatik.com", viewport: { width: 1600, height: 1000 } },
+  { slug: "lm-studio", url: "https://lmstudio.ai/" },
+  { slug: "cline", url: "https://cline.bot/" },
+  { slug: "opencode", url: "https://opencode.ai/" },
+  { slug: "jules", url: "https://jules.google/" },
+  { slug: "zed", url: "https://zed.dev/" },
+  { slug: "sigma", url: "https://www.sigmacomputing.com/" },
+  { slug: "tableau-next", url: "https://www.salesforce.com/analytics/tableau-next/", stealth: true },
+  { slug: "yap", url: "https://yapapp.cc/" },
+  { slug: "mein-jobpilot", url: "https://mein-jobpilot.de/" },
+  { slug: "go-top-seo", url: "https://www.gotopseo.com/de" },
+  { slug: "kreatory", url: "https://www.kreatory.com/" },
   // <<<WEEKLY-DISCOVERY-INSERT>>> — seed_pending_tools.py inserts new { slug, url } entries above this line
 ];
 
@@ -217,6 +230,8 @@ const COOKIE_BUTTONS = [
   'button:has-text("Ablehnen")',
   'button:has-text("Reject all")',
   'button:has-text("Decline")',
+  'button:has-text("Only necessary")',
+  'button:has-text("Nur notwendige")',
   '#CybotCookiebotDialogBodyButtonDecline',
   'button:has-text("Accept all cookies")',
   'button:has-text("Accept All")',
@@ -235,13 +250,18 @@ const COOKIE_BUTTONS = [
 
 async function captureOne(browsers, tool) {
   const out = resolve(OUT, `${tool.slug}.jpg`);
-  if (existsSync(out)) {
+  // --force re-captures over an existing file (e.g. after fixing a banner).
+  if (existsSync(out) && !process.argv.includes('--force')) {
     console.log(`  ·  ${tool.slug.padEnd(20)} already exists, skipping`);
     return { ok: true, skipped: true };
   }
   const browser = tool.stealth ? browsers.chrome : browsers.chromium;
   const ctx = await browser.newContext({
-    viewport: VIEWPORT,
+    // Some landing pages lay out wider than 1280 and get cut off; those carry
+    // their own viewport. Keep the 16:10 ratio so thumbnails stay consistent.
+    viewport: tool.viewport ?? VIEWPORT,
+    // Stops scroll-driven and looping hero animations from drifting mid-capture.
+    reducedMotion: 'reduce',
     locale: tool.stealth ? 'en-US' : 'de-DE',
     userAgent:
       'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/127.0.0.0 Safari/537.36',
@@ -268,11 +288,21 @@ async function captureOne(browsers, tool) {
     await page.waitForTimeout(3000);
     // Cookie banners and promo overlays appear on stealth and non-stealth sites
     // alike, so dismiss them for every capture (best effort, never fatal).
-    for (const sel of COOKIE_BUTTONS) {
-      try {
-        const btn = await page.$(sel);
-        if (btn) { await btn.click({ timeout: 2000 }); break; }
-      } catch {}
+    // Two passes: some consent banners mount a few seconds after load and
+    // would otherwise be missed by a single early pass.
+    for (let pass = 0; pass < 2; pass++) {
+      let clicked = false;
+      for (const sel of COOKIE_BUTTONS) {
+        // Responsive banners often render a hidden mobile copy of the same
+        // button first, so take the first *visible* match, not the first match.
+        try {
+          for (const btn of await page.$$(sel)) {
+            if (await btn.isVisible()) { await btn.click({ timeout: 2000 }); clicked = true; break; }
+          }
+        } catch {}
+        if (clicked) break;
+      }
+      if (pass === 0) await page.waitForTimeout(2500);
     }
     // Best-effort overlay close (e.g. "Freepik is now Magnific" promo box)
     try {
@@ -310,7 +340,10 @@ async function captureOne(browsers, tool) {
   const browsers = { chromium: chromiumBrowser, chrome: chromeBrowser ?? chromiumBrowser };
   console.log('Capturing screenshots into', OUT);
   let okCount = 0, skipCount = 0, failCount = 0;
+  // Optional slug filter: `node capture_tool_screenshots.mjs <slug> [--force]`.
+  const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   for (const tool of TOOLS) {
+    if (only.length && !only.includes(tool.slug)) continue;
     const r = await captureOne(browsers, tool);
     if (r.skipped) skipCount++;
     else if (r.ok) okCount++;

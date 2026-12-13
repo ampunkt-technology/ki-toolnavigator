@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "kliv",
+    "name": "Kliv",
+    "vendor": "Rational Ventures, Inc.",
+    "category": "coding",
+    "tagline": "App-Baukasten per Chat mit deutscher Oberfläche: Man beschreibt eine Web-App, Kliv baut und hostet sie, Anmeldung, Datenbank, Stripe-Zahlungen, E-Mail und eigene Domain inklusive. Vertragspartner ist eine US-Firma, die KI-Anbieter sind nicht namentlich genannt.",
+    "price": "Free (25 Apps, begrenzte Nutzung) · Pro 19 $/Monat (14 Tage Test, Karte nötig) · Max 5x 49 $ · Max 20x 99 $ · jährlich 20 % günstiger",
+    "api": false,
+    "dsgvo": "nein",
+    "origin": "USA",
+    "rating": 4.1,
+    "reviews": 40,
+    "pros": [
+      "Komplett deutschsprachige Oberfläche, auch für Menschen ohne Programmierkenntnisse zugänglich",
+      "Backend ist eingebaut: Datenbank mit Row-Level-Security, Anmeldung, E-Mail-Versand, Hosting und eigene Domain ohne zusätzliche Dienste",
+      "Stripe-Zahlungen, Abos und Mitgliederbereiche inklusive Steuerberechnung über Stripe Tax",
+      "Der erzeugte Code gehört laut AGB den Nutzern und darf frei kommerziell verwendet werden; Synchronisierung mit GitHub",
+      "Großzügiger Gratis-Tarif mit bis zu 25 Apps und kostenlosem Hosting",
+      "Auftragsverarbeitungsvertrag mit EU-Standardvertragsklauseln gilt automatisch für alle Kunden"
+    ],
+    "cons": [
+      "Die KI-Anbieter werden nicht genannt; als Standort führt die Subprozessorliste „USA und China“ an",
+      "Alle Daten liegen in den USA (AWS, Fly.io, Turso, Mailgun); eine EU-Region gibt es nur im Enterprise-Vertrag",
+      "Vertragspartner ist die Rational Ventures, Inc. in Las Vegas — kein Impressum, kein EU-Vertreter nach Art. 27 DSGVO angegeben",
+      "Fehlgeschlagene Builds samt Unterhaltung und Code können vom Anbieter eingesehen und zur Verbesserung der KI-Anweisungen genutzt werden",
+      "Sehr junges Produkt (gegründet 2025) ohne Angaben zu Gründern, Sitz oder Finanzierung auf der Website",
+      "Nur React/Vite-Web-Apps; keine nativen Mobil-Apps, kein Next.js, Vue oder Svelte"
+    ],
+    "usecases": [
+      "Buchungs- oder Reservierungsseite für einen kleinen Betrieb ohne Entwickler aufsetzen",
+      "Mitgliederbereich mit bezahltem Abo für einen Verein, Kurs oder Newsletter bauen",
+      "Prototyp einer Geschäftsidee mit echter Anmeldung und Bezahlung testen",
+      "Interne Werkzeuge ohne personenbezogene Daten, etwa Rechner oder Übersichten"
+    ],
+    "launched": "2025-01-01",
+    "lastUpdated": "2026-11-25",
+    "website": "https://kliv.dev/de",
+    "domain": "kliv.dev",
+    "logo_url": "https://data.rationalbi.com/assets/rational-master/metadata/apple-touch-icon.png",
+    "cover_cue": "A hand-drawn speech bubble on the left with three faint wavy lines inside, a thin hairline arrow leading to a simple browser-window outline on the right that contains a few stacked rectangles; one small padlock shape inside the window is tinted magenta. No text, no letters, generous white space.",
+    "features": "- **App aus dem Chat**: Idee in Alltagssprache beschreiben, Kliv baut die App, Änderungen per Nachricht, Vorschau im Browser.\n- **Eingebautes Backend**: eigene Datenbank pro Projekt mit **Row-Level-Security**, Anmeldung und Benutzerkonten, Edge Functions.\n- **Commerce**: **Stripe**-Zahlungen, Abos, Mitgliederbereiche, Umsatzsteuer über **Stripe Tax**.\n- **E-Mail**: Versand, Vorlagen und Kampagnen als integrierter Dienst.\n- **Veröffentlichen**: Hosting mit HTTPS und CDN, Standard-Adresse auf kliv.site, **eigene Domain** ab Pro.\n- **KI-Agenten**, Analytics und **automatisierte Tests** innerhalb der App.\n- **GitHub-Integration**: jede KI-Änderung wird als Commit synchronisiert.\n- **Enterprise**: SSO, SCIM, eigene Region oder private Bereitstellung, eigener KI-Anbieter mit eigenen Zugangsdaten.\n- Technik der erzeugten Apps: **React, TypeScript, Tailwind CSS, Vite, shadcn/ui**.\n- Oberfläche auf **Deutsch** und weiteren Sprachen.",
+    "pricing": "- **Free**: dauerhaft kostenlos, bis zu **25 Apps**, begrenzte Builder-Nutzung, kostenloses Hosting, Datenbank, Anmeldung, Commerce und Agenten.\n- **Pro**: **19 $/Monat**, 1.000 Apps, Standard-Nutzung, eigene Domain. **14 Tage kostenlos**, dafür ist eine Zahlungskarte nötig; danach monatlich kündbar.\n- **Max 5x**: **49 $/Monat**, 2.500 Apps, fünffache Pro-Nutzung.\n- **Max 20x**: **99 $/Monat**, 10.000 Apps, zwanzigfache Pro-Nutzung.\n- **Custom/Enterprise**: auf Anfrage, mit SSO, SCIM und optional eigener Region.\n- Bei **jährlicher Zahlung 20 % günstiger**; die Jahrespreise selbst stehen nicht auf der Preisseite.\n- Preise in US-Dollar; Erstattungsregeln nennen die AGB nicht.",
+    "overview": "**Kliv** ist ein App-Baukasten, der nach dem Prinzip arbeitet, das [Lovable](/tool/lovable), [Bolt](/tool/bolt) oder [Replit](/tool/replit) bekannt gemacht haben: Man beschreibt im Chat, was die Anwendung können soll, und eine KI schreibt den Code, baut die App und stellt sie online. Eingereicht wurde Kliv von Anders Olsson, der sich als Gründer vorstellt; laut Pressebereich ist Kliv 2025 entstanden und arbeitet als „Remote-first“-Team. Vertragspartner ist laut AGB und Datenschutzerklärung die **Rational Ventures, Inc.** mit Anschrift in Las Vegas, USA. Ein Firmenprofil auf LinkedIn nennt Stockholm als Sitz; auf der Website selbst stehen weder Gründer noch Firmensitz.\n\nWas Kliv von vielen Konkurrenten abhebt, ist der **Umfang des Pakets**. Anmeldung, Datenbank, E-Mail-Versand, Hosting und eigene Domain sind fest eingebaut, ebenso **Stripe-Zahlungen** samt Abos, Mitgliederbereichen und Umsatzsteuer über Stripe Tax. Man muss also keine Supabase-Datenbank, keinen Mail-Dienst und keinen Hoster zusätzlich anbinden. Die Datenbank arbeitet mit **Row-Level-Security**, das heißt, jede Zeile ist nur für die Berechtigten sichtbar — eine Grundvoraussetzung, die bei KI-gebauten Apps oft fehlt. Die erzeugten Apps basieren auf React, TypeScript, Tailwind und Vite; über die **GitHub-Integration** landet jede Änderung als Commit im eigenen Repository, und die AGB stellen klar, dass der Code den Nutzern gehört. Native Mobil-Apps und andere Frameworks unterstützt Kliv nicht.\n\nDie **deutsche Oberfläche** ist ernst gemeint und durchgängig. Für Vereine, kleine Betriebe oder Selbständige ohne Programmierkenntnisse senkt das die Einstiegshürde spürbar. Der Gratis-Tarif ist großzügig: bis zu 25 Apps mit kostenlosem Hosting. Pro kostet 19 Dollar im Monat und lässt sich 14 Tage testen, allerdings nur mit hinterlegter Karte.\n\n**Der Datenschutz ist der Schwachpunkt — und hier wiegt er schwer**, weil Kliv genau für Apps gedacht ist, die personenbezogene Daten verarbeiten: Kundenkonten, Buchungen, Zahlungen, Mitgliederlisten. Positiv: Es gibt einen **Auftragsverarbeitungsvertrag**, der automatisch für alle Kunden gilt und **EU-Standardvertragsklauseln** (Module 2 und 3, irisches Recht) einbezieht. Die Anbieter verpflichten sich laut Kliv, nicht mit Kundendaten zu trainieren.\n\nDem stehen mehrere Punkte gegenüber. **Sämtliche Infrastruktur liegt in den USA** — AWS, Fly.io, die Datenbank bei Turso, der Mailversand bei Mailgun; eine EU-Region gibt es nur im Enterprise-Vertrag. Vor allem aber nennt die Subprozessorliste die **KI-Anbieter nicht beim Namen**, sondern nur als „AI model providers“ mit dem Standort **„United States and China“**, ausgewählt „von Zeit zu Zeit“. Was man in den Chat eingibt — Beschreibungen, Code, gegebenenfalls Beispieldaten — kann also an nicht benannte Anbieter in China gehen. Wer als Verantwortlicher Kliv einsetzt, kann damit weder prüfen, wer die Daten verarbeitet, noch eine Folgenabschätzung für die Übermittlung nach China vornehmen. Hinzu kommt: Die Datenschutzerklärung nennt keinen **EU-Vertreter**, den ein US-Anbieter, der sich gezielt an europäische Kunden richtet, nach Art. 27 DSGVO benennen muss, und die deutsche Website hat **kein Impressum**. Außerdem behält sich Kliv vor, bei fehlgeschlagenen Builds Unterhaltung und Code einzusehen und die Erkenntnisse für bessere Anweisungen an die KI zu verwenden.\n\nDaraus ergibt sich **DSGVO „nein“**. Das ist keine Aussage darüber, dass Kliv rechtswidrig arbeitet, sondern darüber, dass sich eine DSGVO-konforme Nutzung mit den öffentlich verfügbaren Angaben nicht belegen lässt. Eine Neubewertung wäre angebracht, sobald Kliv die KI-Anbieter namentlich nennt, China ausschließt oder abwählbar macht und einen EU-Vertreter benennt; eine EU-Region auch für kleinere Tarife würde die Einstufung weiter verbessern.\n\n**Einordnung.** Kliv ist ein gut ausgestatteter, ehrlich bepreister App-Baukasten mit dem bislang konsequentesten deutschen Auftritt in dieser Kategorie. Für Prototypen, Lernprojekte und interne Werkzeuge ohne personenbezogene Daten ist er eine echte Option. Für produktive Anwendungen mit Kundendaten aus der EU sollten Betriebe vorher klären, welche KI-Anbieter eingesetzt werden — oder auf Alternativen mit klarerer Verarbeitungskette ausweichen."
+  }
+]
