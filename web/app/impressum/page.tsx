@@ -93,6 +93,7 @@ export default function ImpressumPage() {
               ampunkt.technology ↗
             </a>
           </Field>
+          <Field label="UID-Nummer">{PUBLISHER.vatId}</Field>
           <Field label="Firmenbuch">{PUBLISHER.register}</Field>
           <Field label="Gewerbebehörde">Bezirkshauptmannschaft Freistadt</Field>
           <Field label="Kammerzugehörigkeit">Wirtschaftskammer Oberösterreich</Field>

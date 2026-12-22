@@ -41,6 +41,8 @@ export const PUBLISHER = {
   /** Firmenbuch register entry. */
   register: 'FN 691023 k, Landesgericht Linz',
   registerNumber: 'FN 691023 k',
+  /** Umsatzsteuer-Identifikationsnummer. */
+  vatId: 'ATU84052739',
 };
 
 /** Absolute URL for a site-relative path; passes through URLs that are already absolute. */
